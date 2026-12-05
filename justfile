@@ -9,14 +9,14 @@ build-image:
         -t {{image}} .
 
 # Interactive shell in the builder container.
-# yocto/ is mounted at /work; download and sstate caches live outside the repo.
-shell:
+# template: under meta-custom/conf/templates/ (default: default)
+shell template="default":
     mkdir -p {{cache}}/downloads {{cache}}/sstate-cache
     docker run --rm -it \
         -v "{{justfile_directory()}}":/work \
         -v {{cache}}/downloads:/cache/downloads \
         -v {{cache}}/sstate-cache:/cache/sstate-cache \
-        -e TEMPLATECONF=/work/meta-custom/conf/templates/default \
+        -e TEMPLATECONF=/work/meta-custom/conf/templates/{{template}} \
         {{image}}
 
 # Boot the qemux86-64 image in QEMU
